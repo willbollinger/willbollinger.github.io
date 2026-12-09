@@ -4,6 +4,61 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Will Bollinger — Music, Projects &amp; Archive</title>
+  .video-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+      gap: 1.15rem;
+    }
+
+    @media (max-width: 480px) {
+      .video-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .video-card {
+      background: var(--surface);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem;
+    }
+
+    .video-card.hidden {
+      display: none;
+    }
+
+    .video-frame {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      width: 100%;
+      border-radius: 6px;
+      overflow: hidden;
+      margin-bottom: 0.75rem;
+      background: #000;
+    }
+
+    .video-frame iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .video-card h3 {
+      font-size: 1.05rem;
+      color: #ffffff;
+      margin-top: 0.35rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .video-card p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin: 0;
+    }
   <style>
     :root {
       --bg: #080908;
@@ -558,38 +613,28 @@ body {
 <section id="video" class="tab-panel" role="tabpanel">
       <h2>Video</h2>
 
-      <div class="perf-block">
-        <h3 class="subhead">Music Videos</h3>
-        <div style="position: relative; aspect-ratio: 16 / 9; width: 100%; margin-bottom: 1.25rem; border-radius: 8px; overflow: hidden; border: 1px solid var(--border); background: var(--surface);">
-          <iframe
-            src="https://www.youtube.com/embed/DToxX3W_Xko?si=48KAf7LDYIXHLI7p"
-            title="YouTube video player"
-            style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0;"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            referrerpolicy="strict-origin-when-cross-origin"
-            allowfullscreen>
-          </iframe>
-        </div>
-        <div class="panel">
-          <ul>
-            <li>
-              <span><strong>Video Series (Dec 2026 – May 2027)</strong> — 8-part instrumental &amp; visual series</span>
-              <a href="https://www.youtube.com/@willbollinger" target="_blank" rel="noopener" style="text-decoration: none; font-weight: 600;">Watch on YouTube →</a>
-            </li>
-          </ul>
-        </div>
+      <div class="project-filters" role="group" aria-label="Filter videos by category">
+        <button class="filter-pill video-filter active" type="button" data-video-cat="all">All</button>
+        <button class="filter-pill video-filter" type="button" data-video-cat="music">Music Videos</button>
+        <button class="filter-pill video-filter" type="button" data-video-cat="live">Live Videos</button>
       </div>
 
-      <div class="perf-block">
-        <h3 class="subhead">Live Videos</h3>
-        <div class="panel">
-          <ul>
-            <li>
-              <span><strong>Live at Haven Cycles (Brooklyn)</strong> — Full solo set &amp; "Frog (Pt. 2)"</span>
-              <a href="https://www.youtube.com/@willbollinger" target="_blank" rel="noopener" style="text-decoration: none; font-weight: 600;">Watch Set →</a>
-            </li>
-          </ul>
-        </div>
+      <div class="video-grid">
+        <article class="video-card" data-video-cat="music">
+          <div class="video-frame">
+            <iframe
+              src="https://www.youtube.com/embed/DToxX3W_Xko?si=48KAf7LDYIXHLI7p"
+              title="YouTube video player"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <span class="tag">Music Video</span>
+          <h3>Track Title</h3>
+          <p>Brief description or date</p>
+        </article>
       </div>
     </section>
 
@@ -655,6 +700,35 @@ body {
 
         releaseCards.forEach(card => {
           const matches = selectedProject === 'all' || card.dataset.project === selectedProject;
+          card.classList.toggle('hidden', !matches);
+        });
+      });
+    });
+    // Discography filter pills (scoped to #discography)
+    const discographyPills = document.querySelectorAll('#discography .filter-pill');
+    const releaseCards = document.querySelectorAll('#discography .card');
+
+    discographyPills.forEach(pill => {
+      pill.addEventListener('click', () => {
+        const selected = pill.dataset.project;
+        discographyPills.forEach(p => p.classList.toggle('active', p === pill));
+        releaseCards.forEach(card => {
+          const matches = selected === 'all' || card.dataset.project === selected;
+          card.classList.toggle('hidden', !matches);
+        });
+      });
+    });
+
+    // Video filter pills (scoped to #video)
+    const videoFilterPills = document.querySelectorAll('#video .video-filter');
+    const videoCards = document.querySelectorAll('#video .video-card');
+
+    videoFilterPills.forEach(pill => {
+      pill.addEventListener('click', () => {
+        const selectedCat = pill.dataset.videoCat;
+        videoFilterPills.forEach(p => p.classList.toggle('active', p === pill));
+        videoCards.forEach(card => {
+          const matches = selectedCat === 'all' || card.dataset.videoCat === selectedCat;
           card.classList.toggle('hidden', !matches);
         });
       });
