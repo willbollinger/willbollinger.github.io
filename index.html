@@ -14,7 +14,7 @@
       --accent: #a3ff12;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       background-color: var(--bg);
@@ -409,7 +409,7 @@
           <a href="https://beaktrio.bandcamp.com/album/hydrogen-horse-factory" target="_blank" rel="noopener">Listen on Bandcamp →</a>
         </article>
 
-<article class="card" data-project="Will Bollinger">
+        <article class="card" data-project="Will Bollinger">
           <div>
             <img class="cover" src="covers/last-chance-to-crelve.jpg" alt="Last Chance to Crelve album cover" onerror="this.style.display='none'" />
             <span class="tag">Will Bollinger • 02/02/24</span>
@@ -611,7 +611,7 @@
       </div>
     </section>
 
-<section id="video" class="tab-panel" role="tabpanel">
+    <section id="video" class="tab-panel" role="tabpanel">
       <h2>Video</h2>
 
       <div class="project-filters" role="group" aria-label="Filter videos by category">
@@ -671,7 +671,7 @@
     </section>
   </div>
 
- <script>
+  <script>
     const sectionTabs = document.querySelectorAll('.section-tab');
     const tabPanels = document.querySelectorAll('.tab-panel');
     const discographyPills = document.querySelectorAll('#discography .filter-pill');
