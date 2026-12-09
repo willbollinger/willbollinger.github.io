@@ -671,11 +671,13 @@
     </section>
   </div>
 
-  <script>
+ <script>
     const sectionTabs = document.querySelectorAll('.section-tab');
     const tabPanels = document.querySelectorAll('.tab-panel');
-    const filterPills = document.querySelectorAll('.filter-pill');
+    const discographyPills = document.querySelectorAll('#discography .filter-pill');
     const releaseCards = document.querySelectorAll('#discography .card');
+    const videoFilterPills = document.querySelectorAll('#video .video-filter');
+    const videoCards = document.querySelectorAll('#video .video-card');
 
     sectionTabs.forEach(tab => {
       tab.addEventListener('click', () => {
@@ -693,11 +695,11 @@
       });
     });
 
-    filterPills.forEach(pill => {
+    discographyPills.forEach(pill => {
       pill.addEventListener('click', () => {
         const selectedProject = pill.dataset.project;
 
-        filterPills.forEach(p => p.classList.toggle('active', p === pill));
+        discographyPills.forEach(p => p.classList.toggle('active', p === pill));
 
         releaseCards.forEach(card => {
           const matches = selectedProject === 'all' || card.dataset.project === selectedProject;
@@ -705,29 +707,13 @@
         });
       });
     });
-    // Discography filter pills (scoped to #discography)
-    const discographyPills = document.querySelectorAll('#discography .filter-pill');
-    const releaseCards = document.querySelectorAll('#discography .card');
-
-    discographyPills.forEach(pill => {
-      pill.addEventListener('click', () => {
-        const selected = pill.dataset.project;
-        discographyPills.forEach(p => p.classList.toggle('active', p === pill));
-        releaseCards.forEach(card => {
-          const matches = selected === 'all' || card.dataset.project === selected;
-          card.classList.toggle('hidden', !matches);
-        });
-      });
-    });
-
-    // Video filter pills (scoped to #video)
-    const videoFilterPills = document.querySelectorAll('#video .video-filter');
-    const videoCards = document.querySelectorAll('#video .video-card');
 
     videoFilterPills.forEach(pill => {
       pill.addEventListener('click', () => {
         const selectedCat = pill.dataset.videoCat;
+
         videoFilterPills.forEach(p => p.classList.toggle('active', p === pill));
+
         videoCards.forEach(card => {
           const matches = selectedCat === 'all' || card.dataset.videoCat === selectedCat;
           card.classList.toggle('hidden', !matches);
