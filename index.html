@@ -1,4 +1,3 @@
-HTML
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -19,8 +18,7 @@ HTML
 
     body {
       background-color: var(--bg);
-      /* Very light 25% tint so your dark image stays visible while keeping text crisp */
-      background-image: 
+      background-image:
         linear-gradient(rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0.35)),
         url("IMG_0542.JPEG");
       background-size: cover;
@@ -186,7 +184,7 @@ HTML
       text-decoration: underline;
     }
 
-    /* Video / Shows Box */
+    /* Video / Shows / Contact Box */
     .panel {
       background: var(--surface);
       backdrop-filter: blur(8px);
@@ -219,12 +217,13 @@ HTML
   <div class="container">
     <header>
       <h1>Will Bollinger</h1>
-<p class="subtitle">Instrumental banjo player, composer, and electronic musician from Virginia based in NYC. Solo and band archives.</p>
+      <p class="subtitle">Instrumental banjo player, composer, and electronic musician from Virginia based in NYC. Solo and band archives.</p>
       <nav class="social-links">
         <a href="https://willbollinger.bandcamp.com/" target="_blank" rel="noopener">Bandcamp</a>
+        <a href="https://soundcloud.com/YOUR-SOUNDCLOUD-HANDLE" target="_blank" rel="noopener">SoundCloud</a>
         <a href="https://www.youtube.com/@willbollinger" target="_blank" rel="noopener">YouTube</a>
         <a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a>
-        <a href="#contact">Booking &amp; Contact</a>
+        <a href="#contact">Contact</a>
       </nav>
     </header>
 
@@ -313,12 +312,15 @@ HTML
     </section>
 
     <section id="contact">
-      <h2>Contact &amp; Merch</h2>
+      <h2>Contact</h2>
       <div class="panel">
+        <p style="margin-bottom: 0.75rem;">
+          Email:
+          <a href="mailto:your@email.com" style="color: var(--accent); font-weight: 600; text-decoration: none;">your@email.com</a>
+        </p>
         <p style="color: var(--muted);">
-          Handmade 1-of-1 collage CDs and custom merch available via
+          For booking, collaborations, press, or inquiries. Handmade 1-of-1 collage CDs and merch are available via
           <a href="https://willbollinger.bandcamp.com/" target="_blank" rel="noopener" style="color: var(--accent); font-weight: 600;">Bandcamp</a>.
-          For shows, collaborations, or inquiries, reach out via Instagram or email.
         </p>
       </div>
     </section>
