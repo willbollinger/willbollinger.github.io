@@ -16,13 +16,16 @@
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-    body {
+body {
+      position: relative;
+      z-index: 0;
       background-color: var(--bg);
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       line-height: 1.6;
       min-height: 100vh;
       padding: 2rem 1.25rem 5rem;
+      overflow-x: hidden;
     }
 
     body::before {
