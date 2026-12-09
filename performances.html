@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Performances — Will Bollinger</title>
+  <style>
+    :root {
+      --bg: #080908;
+      --surface: rgba(12, 16, 12, 0.78);
+      --border: rgba(163, 255, 18, 0.28);
+      --text: #ffffff;
+      --muted: #e2e8e0;
+      --accent: #a3ff12;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0.35)),
+        url("IMG_0542.JPEG");
+      background-size: cover;
+      background-position: center center;
+      background-attachment: fixed;
+      background-repeat: no-repeat;
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
+      min-height: 100vh;
+      padding: 2rem 1.25rem 5rem;
+    }
+
+    a, a:link, a:visited { color: var(--accent); }
+
+    .container { max-width: 900px; margin: 0 auto; }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.75rem;
+      color: #ffffff;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
+    }
+
+    nav.page-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      font-size: 1rem;
+    }
+
+    nav.page-nav a {
+      text-decoration: none;
+      font-weight: 600;
+      padding-bottom: 0.15rem;
+      border-bottom: 2px solid transparent;
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.9);
+    }
+
+    nav.page-nav a:hover,
+    nav.page-nav a.active {
+      border-bottom-color: var(--accent);
+    }
+
+    h2 {
+      font-size: 1.25rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 1.25rem;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
+    }
+
+    h3.subhead {
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #ffffff;
+      margin-bottom: 0.65rem;
+    }
+
+    .perf-block + .perf-block { margin-top: 1.5rem; }
+
+    .panel {
+      background: var(--surface);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.25rem 1.5rem;
+    }
+
+    .panel ul { list-style: none; }
+
+    .panel li {
+      padding: 0.65rem 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      color: #ffffff;
+    }
+
+    .panel li:last-child { border-bottom: none; }
+
+    .muted-note { color: var(--muted); font-size: 0.95rem; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Will Bollinger</h1>
+      <nav class="page-nav">
+        <a href="index.html">Home</a>
+        <a href="discography.html">Discography</a>
+        <a href="video.html">Video</a>
+        <a href="performances.html" class="active">Performances</a>
+        <a href="mailto:willbollinger@gmail.com">Contact</a>
+      </nav>
+    </header>
+
+    <section>
+      <h2>Performances</h2>
+
+      <div class="perf-block">
+        <h3 class="subhead">Upcoming</h3>
+        <div class="panel">
+          <p class="muted-note">No upcoming shows announced right now — check back or <a href="mailto:willbollinger@gmail.com" style="text-decoration: none; font-weight: 600;">email for booking</a>.</p>
+        </div>
+      </div>
+
+      <div class="perf-block">
+        <h3 class="subhead">Past</h3>
+        <div class="panel">
+          <ul>
+            <li>
+              <span><strong>May 2026</strong> — New England Tour (Stella Blues in New Haven, Boston area, Providence)</span>
+            </li>
+            <li>
+              <span><strong>Brooklyn, NY</strong> — Live Set at Haven Cycles</span>
+            </li>
+            <li>
+              <span><strong>Sep 16, 2025</strong> — Okay Bar, New Orleans, LA</span>
+            </li>
+            <li>
+              <span><strong>Mar 2025</strong> — California Tour (San Francisco &amp; Los Angeles)</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </div>
+</body>
+</html>
