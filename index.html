@@ -153,39 +153,6 @@
       margin-top: 1.5rem;
     }
 
-    .filters {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-bottom: 1.5rem;
-    }
-
-    .filter-btn {
-      background: var(--surface);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      color: #ffffff;
-      border: 1px solid var(--border);
-      padding: 0.42rem 0.9rem;
-      border-radius: 999px;
-      cursor: pointer;
-      font-size: 0.88rem;
-      font-weight: 500;
-      transition: all 0.15s ease;
-    }
-
-    .filter-btn:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    .filter-btn.active {
-      background: var(--accent);
-      color: #080908;
-      border-color: var(--accent);
-      font-weight: 700;
-    }
-
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
@@ -206,10 +173,6 @@
 
     .card:hover {
       border-color: var(--accent);
-    }
-
-    .card.hidden {
-      display: none;
     }
 
     .tag {
@@ -301,20 +264,9 @@
 
     <section id="discography" class="tab-panel active" role="tabpanel">
       <h2>Discography</h2>
-      <div class="filters" role="group" aria-label="Filter releases by project">
-        <button class="filter-btn active" data-filter="all">All</button>
-        <button class="filter-btn" data-filter="will-bollinger">Will Bollinger</button>
-        <button class="filter-btn" data-filter="beak-trio">The Beak Trio</button>
-        <button class="filter-btn" data-filter="gouox">Gouox</button>
-        <button class="filter-btn" data-filter="decomposer">Decomposer</button>
-        <button class="filter-btn" data-filter="groam">Groam &amp; Joan son of Groam</button>
-        <button class="filter-btn" data-filter="bill-wollinger">Bill Wollinger</button>
-        <button class="filter-btn" data-filter="songwriters-workshop">Songwriter’s Workshop</button>
-        <button class="filter-btn" data-filter="herbal-essences">Herbal Essences</button>
-      </div>
 
       <div class="grid">
-        <article class="card" data-project="will-bollinger">
+        <article class="card">
           <div>
             <span class="tag">Will Bollinger • 2026</span>
             <h3>Shiny Eye Gun Gummy</h3>
@@ -323,7 +275,7 @@
           <a href="https://willbollinger.bandcamp.com/" target="_blank" rel="noopener">Listen on Bandcamp →</a>
         </article>
 
-        <article class="card" data-project="will-bollinger">
+        <article class="card">
           <div>
             <span class="tag">Will Bollinger • 2026</span>
             <h3>Tuning Music 2</h3>
@@ -332,7 +284,7 @@
           <a href="https://willbollinger.bandcamp.com/" target="_blank" rel="noopener">Listen on Bandcamp →</a>
         </article>
 
-        <article class="card" data-project="will-bollinger">
+        <article class="card">
           <div>
             <span class="tag">Will Bollinger • 2025</span>
             <h3>Tuning Music</h3>
@@ -341,7 +293,7 @@
           <a href="https://willbollinger.bandcamp.com/" target="_blank" rel="noopener">Listen on Bandcamp →</a>
         </article>
 
-        <article class="card" data-project="beak-trio">
+        <article class="card">
           <div>
             <span class="tag">The Beak Trio • 2024</span>
             <h3>Hydrogen Horse Factory</h3>
@@ -350,7 +302,7 @@
           <a href="https://willbollinger.bandcamp.com/" target="_blank" rel="noopener">Listen on Bandcamp →</a>
         </article>
 
-        <article class="card" data-project="will-bollinger">
+        <article class="card">
           <div>
             <span class="tag">Will Bollinger • 2024</span>
             <h3>Last Chance to Crelve</h3>
@@ -359,247 +311,10 @@
           <a href="https://willbollinger.bandcamp.com/" target="_blank" rel="noopener">Listen on Bandcamp →</a>
         </article>
 
-        <article class="card" data-project="gouox">
+        <article class="card">
           <div>
             <span class="tag">Gouox • 2022</span>
             <h3>Hecking with Jeck</h3>
             <p>Add a short description of this release.</p>
           </div>
-          <a href="https://willbollinger.bandcamp.com/" target="_blank" rel="noopener">Listen on Bandcamp →</a>
-        </article>
-
-        <article class="card" data-project="gouox">
-          <div>
-            <span class="tag">Gouox • 2022</span>
-            <h3>My Pet Hamster</h3>
-            <p>Add a short description of this release.</p>
-          </div>
-          <a href="https://willbollinger.bandcamp.com/" target="_blank" rel="noopener">Listen on Bandcamp →</a>
-        </article>
-
-        <article class="card" data-project="beak-trio">
-          <div>
-            <span class="tag">The Beak Trio • 2021</span>
-            <h3>Bezoar</h3>
-            <p>Add a short description of this release.</p>
-          </div>
-          <a href="https://willbollinger.bandcamp.com/" target="_blank" rel="noopener">Listen on Bandcamp →</a>
-        </article>
-
-        <article class="card" data-project="decomposer">
-          <div>
-            <span class="tag">Decomposer • 2020</span>
-            <h3>Baby Beef</h3>
-            <p>Add a short description of this release.</p>
-          </div>
-          <a href="https://willbollinger.bandcamp.com/" target="_blank" rel="noopener">Listen on Bandcamp →</a>
-        </article>
-
-        <article class="card" data-project="gouox">
-          <div>
-            <span class="tag">Gouox • 2019</span>
-            <h3>Magical Bats</h3>
-            <p>Add a short description of this release.</p>
-          </div>
-          <a href="https://willbollinger.bandcamp.com/" target="_blank" rel="noopener">Listen on Bandcamp →</a>
-        </article>
-
-        <article class="card" data-project="beak-trio">
-          <div>
-            <span class="tag">The Beak Trio • 2019</span>
-            <h3>Traffic Triangles</h3>
-            <p>Add a short description of this release.</p>
-          </div>
-          <a href="https://willbollinger.bandcamp.com/" target="_blank" rel="noopener">Listen on Bandcamp →</a>
-        </article>
-
-        <article class="card" data-project="gouox">
-          <div>
-            <span class="tag">Gouox • 2018</span>
-            <h3>Toys R Cars</h3>
-            <p>Add a short description of this release.</p>
-          </div>
-          <a href="https://willbollinger.bandcamp.com/" target="_blank" rel="noopener">Listen on Bandcamp →</a>
-        </article>
-
-        <article class="card" data-project="decomposer">
-          <div>
-            <span class="tag">Decomposer • 2017</span>
-            <h3>Plant Surprise</h3>
-            <p>Add a short description of this release.</p>
-          </div>
-          <a href="https://willbollinger.bandcamp.com/" target="_blank" rel="noopener">Listen on Bandcamp →</a>
-        </article>
-
-        <article class="card" data-project="decomposer">
-          <div>
-            <span class="tag">Decomposer • 2015</span>
-            <h3>Orchestra Hits</h3>
-            <p>Add a short description of this release.</p>
-          </div>
-          <a href="https://willbollinger.bandcamp.com/" target="_blank" rel="noopener">Listen on Bandcamp →</a>
-        </article>
-
-        <article class="card" data-project="groam">
-          <div>
-            <span class="tag">Groam &amp; Joan son of Groam • 2015</span>
-            <h3>Henspeak</h3>
-            <p>Add a short description of this release.</p>
-          </div>
-          <a href="https://willbollinger.bandcamp.com/" target="_blank" rel="noopener">Listen on Bandcamp →</a>
-        </article>
-
-        <article class="card" data-project="bill-wollinger">
-          <div>
-            <span class="tag">Bill Wollinger • 2014</span>
-            <h3>My Bean Meal</h3>
-            <p>Add a short description of this release.</p>
-          </div>
-          <a href="https://willbollinger.bandcamp.com/" target="_blank" rel="noopener">Listen on Bandcamp →</a>
-        </article>
-
-        <article class="card" data-project="songwriters-workshop">
-          <div>
-            <span class="tag">Songwriter’s Workshop • 2014</span>
-            <h3>Wipe That Smile</h3>
-            <p>Add a short description of this release.</p>
-          </div>
-          <a href="https://willbollinger.bandcamp.com/" target="_blank" rel="noopener">Listen on Bandcamp →</a>
-        </article>
-
-        <article class="card" data-project="bill-wollinger">
-          <div>
-            <span class="tag">Bill Wollinger • 2014</span>
-            <h3>Bring Your Pen</h3>
-            <p>Add a short description of this release.</p>
-          </div>
-          <a href="https://willbollinger.bandcamp.com/" target="_blank" rel="noopener">Listen on Bandcamp →</a>
-        </article>
-
-        <article class="card" data-project="herbal-essences">
-          <div>
-            <span class="tag">Herbal Essences • 2014</span>
-            <h3>No Dancing</h3>
-            <p>Add a short description of this release.</p>
-          </div>
-          <a href="https://willbollinger.bandcamp.com/" target="_blank" rel="noopener">Listen on Bandcamp →</a>
-        </article>
-
-        <article class="card" data-project="bill-wollinger">
-          <div>
-            <span class="tag">Bill Wollinger • 2014</span>
-            <h3>Now That’s What I Call What</h3>
-            <p>Add a short description of this release.</p>
-          </div>
-          <a href="https://willbollinger.bandcamp.com/" target="_blank" rel="noopener">Listen on Bandcamp →</a>
-        </article>
-
-        <article class="card" data-project="bill-wollinger">
-          <div>
-            <span class="tag">Bill Wollinger • 2013</span>
-            <h3>Rural Worlds</h3>
-            <p>Add a short description of this release.</p>
-          </div>
-          <a href="https://willbollinger.bandcamp.com/" target="_blank" rel="noopener">Listen on Bandcamp →</a>
-        </article>
-
-        <article class="card" data-project="bill-wollinger">
-          <div>
-            <span class="tag">Bill Wollinger • 2013</span>
-            <h3>L</h3>
-            <p>Add a short description of this release.</p>
-          </div>
-          <a href="https://willbollinger.bandcamp.com/" target="_blank" rel="noopener">Listen on Bandcamp →</a>
-        </article>
-      </div>
-    </section>
-
-    <section id="video" class="tab-panel" role="tabpanel">
-      <h2>Video</h2>
-      <div class="panel">
-        <ul>
-          <li>
-            <span><strong>Video Series (Dec 2026 – May 2027)</strong> — 8-part instrumental &amp; visual series</span>
-            <a href="https://www.youtube.com/@willbollinger" target="_blank" rel="noopener" style="text-decoration: none; font-weight: 600;">Watch on YouTube →</a>
-          </li>
-          <li>
-            <span><strong>Live at Haven Cycles (Brooklyn)</strong> — Full solo set &amp; "Frog (Pt. 2)"</span>
-            <a href="https://www.youtube.com/@willbollinger" target="_blank" rel="noopener" style="text-decoration: none; font-weight: 600;">Watch Set →</a>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <section id="performances" class="tab-panel" role="tabpanel">
-      <h2>Performances</h2>
-
-      <div class="perf-block">
-        <h3 class="subhead">Upcoming</h3>
-        <div class="panel">
-          <p class="muted-note">No upcoming shows announced right now — check back or <a href="mailto:willbollinger@gmail.com" style="text-decoration: none; font-weight: 600;">email for booking</a>.</p>
-        </div>
-      </div>
-
-      <div class="perf-block">
-        <h3 class="subhead">Past</h3>
-        <div class="panel">
-          <ul>
-            <li>
-              <span><strong>May 2026</strong> — New England Tour (Stella Blues in New Haven, Boston area, Providence)</span>
-            </li>
-            <li>
-              <span><strong>Brooklyn, NY</strong> — Live Set at Haven Cycles</span>
-            </li>
-            <li>
-              <span><strong>Sep 16, 2025</strong> — Okay Bar, New Orleans, LA</span>
-            </li>
-            <li>
-              <span><strong>Mar 2025</strong> — California Tour (San Francisco &amp; Los Angeles)</span>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </section>
-  </div>
-
-  <script>
-    const sectionTabs = document.querySelectorAll('.section-tab');
-    const tabPanels = document.querySelectorAll('.tab-panel');
-
-    sectionTabs.forEach(tab => {
-      tab.addEventListener('click', () => {
-        const targetId = tab.dataset.section;
-
-        sectionTabs.forEach(t => {
-          const isSelected = t === tab;
-          t.classList.toggle('active', isSelected);
-          t.setAttribute('aria-selected', String(isSelected));
-        });
-
-        tabPanels.forEach(panel => {
-          panel.classList.toggle('active', panel.id === targetId);
-        });
-      });
-    });
-
-    const filterButtons = document.querySelectorAll('.filter-btn');
-    const cards = document.querySelectorAll('.card');
-
-    filterButtons.forEach(btn => {
-      btn.addEventListener('click', () => {
-        filterButtons.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        const filter = btn.dataset.filter;
-
-        cards.forEach(card => {
-          if (filter === 'all' || card.dataset.project === filter) {
-            card.classList.remove('hidden');
-          } else {
-            card.classList.add('hidden');
-          }
-        });
-      });
-    });
-  </script>
-</body>
-</html>
+          <a href="
