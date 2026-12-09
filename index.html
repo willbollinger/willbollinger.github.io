@@ -95,6 +95,18 @@
       text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
     }
 
+    h3.subhead {
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #ffffff;
+      margin-bottom: 0.65rem;
+    }
+
+    .perf-block + .perf-block {
+      margin-top: 1.5rem;
+    }
+
     .filters {
       display: flex;
       flex-wrap: wrap;
@@ -212,6 +224,11 @@
     .panel li:last-child {
       border-bottom: none;
     }
+
+    .muted-note {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
   </style>
 </head>
 <body>
@@ -229,7 +246,7 @@
     </header>
 
     <section id="discography">
-      <h2>Discography &amp; Projects</h2>
+      <h2>Discography</h2>
       <div class="filters" role="group" aria-label="Filter releases by project">
         <button class="filter-btn active" data-filter="all">All</button>
         <button class="filter-btn" data-filter="will-bollinger">Will Bollinger</button>
@@ -297,7 +314,7 @@
     </section>
 
     <section id="video">
-      <h2>Video &amp; Live</h2>
+      <h2>Video</h2>
       <div class="panel">
         <ul>
           <li>
@@ -309,6 +326,37 @@
             <a href="https://www.youtube.com/@willbollinger" target="_blank" rel="noopener" style="text-decoration: none; font-weight: 600;">Watch Set →</a>
           </li>
         </ul>
+      </div>
+    </section>
+
+    <section id="performances">
+      <h2>Performances</h2>
+
+      <div class="perf-block">
+        <h3 class="subhead">Upcoming</h3>
+        <div class="panel">
+          <p class="muted-note">No upcoming shows announced right now — check back or <a href="mailto:willbollinger@gmail.com" style="text-decoration: none; font-weight: 600;">email for booking</a>.</p>
+        </div>
+      </div>
+
+      <div class="perf-block">
+        <h3 class="subhead">Past</h3>
+        <div class="panel">
+          <ul>
+            <li>
+              <span><strong>May 2026</strong> — New England Tour (Stella Blues in New Haven, Boston area, Providence)</span>
+            </li>
+            <li>
+              <span><strong>Brooklyn, NY</strong> — Live Set at Haven Cycles</span>
+            </li>
+            <li>
+              <span><strong>Sep 16, 2025</strong> — Okay Bar, New Orleans, LA</span>
+            </li>
+            <li>
+              <span><strong>Mar 2025</strong> — California Tour (San Francisco &amp; Los Angeles)</span>
+            </li>
+          </ul>
+        </div>
       </div>
     </section>
   </div>
