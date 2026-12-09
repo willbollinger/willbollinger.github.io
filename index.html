@@ -46,7 +46,7 @@
     header {
       border-bottom: 1px solid var(--border);
       padding-bottom: 1.75rem;
-      margin-bottom: 2.5rem;
+      margin-bottom: 2rem;
     }
 
     h1 {
@@ -82,8 +82,54 @@
       border-bottom-color: var(--accent);
     }
 
-    section {
-      margin-bottom: 3.25rem;
+    .section-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .section-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .section-tab {
+      background: var(--surface);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: #ffffff;
+      border: 1px solid var(--border);
+      padding: 0.55rem 1.1rem;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+
+    .section-tab:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .section-tab.active {
+      background: var(--accent);
+      color: #080908;
+      border-color: var(--accent);
+      font-weight: 700;
+    }
+
+    .tab-panel {
+      display: none;
+      margin-bottom: 3rem;
+    }
+
+    .tab-panel.active {
+      display: block;
     }
 
     h2 {
@@ -245,7 +291,15 @@
       </nav>
     </header>
 
-    <section id="discography">
+    <div class="section-bar">
+      <div class="section-tabs" role="tablist" aria-label="Page sections">
+        <button class="section-tab active" role="tab" aria-selected="true" data-section="discography">Discography</button>
+        <button class="section-tab" role="tab" aria-selected="false" data-section="video">Video</button>
+        <button class="section-tab" role="tab" aria-selected="false" data-section="performances">Performances</button>
+      </div>
+    </div>
+
+    <section id="discography" class="tab-panel active" role="tabpanel">
       <h2>Discography</h2>
       <div class="filters" role="group" aria-label="Filter releases by project">
         <button class="filter-btn active" data-filter="all">All</button>
@@ -313,7 +367,7 @@
       </div>
     </section>
 
-    <section id="video">
+    <section id="video" class="tab-panel" role="tabpanel">
       <h2>Video</h2>
       <div class="panel">
         <ul>
@@ -329,7 +383,7 @@
       </div>
     </section>
 
-    <section id="performances">
+    <section id="performances" class="tab-panel" role="tabpanel">
       <h2>Performances</h2>
 
       <div class="perf-block">
@@ -362,12 +416,31 @@
   </div>
 
   <script>
-    const buttons = document.querySelectorAll('.filter-btn');
+    const sectionTabs = document.querySelectorAll('.section-tab');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+
+    sectionTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        const targetId = tab.dataset.section;
+
+        sectionTabs.forEach(t => {
+          const isSelected = t === tab;
+          t.classList.toggle('active', isSelected);
+          t.setAttribute('aria-selected', String(isSelected));
+        });
+
+        tabPanels.forEach(panel => {
+          panel.classList.toggle('active', panel.id === targetId);
+        });
+      });
+    });
+
+    const filterButtons = document.querySelectorAll('.filter-btn');
     const cards = document.querySelectorAll('.card');
 
-    buttons.forEach(btn => {
+    filterButtons.forEach(btn => {
       btn.addEventListener('click', () => {
-        buttons.forEach(b => b.classList.remove('active'));
+        filterButtons.forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
         const filter = btn.dataset.filter;
 
