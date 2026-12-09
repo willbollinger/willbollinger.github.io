@@ -379,13 +379,7 @@
           <div>
             <img class="cover" src="covers/bezoar.jpg" alt="Bezoar album cover" onerror="this.style.display='none'" />
             <span class="tag">The Beak Trio • 03/29/21</span>
-            <h3>Bezoar</h3>
-            <p>Trio of 5-string banjo, upright bass (Kevin Eichenberger), and drums (James Gibian). Album artwork by Greg Nachmanovitch, John Irving, and Will Bollinger.</p>
-          </div>
-          <a href="https://beaktrio.bandcamp.com/album/bezoar" target="_blank" rel="noopener">Listen on Bandcamp →</a>
-        </article>
-
-        <article class="card" data-project="Decomposer">
+<article class="card" data-project="Decomposer">
           <div>
             <img class="cover" src="covers/baby-beef.jpg" alt="Baby Beef album cover" onerror="this.style.display='none'" />
             <span class="tag">Decomposer • 06/17/20</span>
@@ -507,4 +501,128 @@
 
         <article class="card" data-project="Herbal Essences">
           <div>
-            <img class="cover" src="covers/no-dancing.jpg" alt
+            <img class="cover" src="covers/no-dancing.jpg" alt="No Dancing album cover" onerror="this.style.display='none'" />
+            <span class="tag">Herbal Essences • 04/01/14</span>
+            <h3>No Dancing</h3>
+            <p>Add a short description of this release.</p>
+          </div>
+          <a href="https://willbollinger.bandcamp.com/" target="_blank" rel="noopener">Listen on Bandcamp →</a>
+        </article>
+
+        <article class="card" data-project="Bill Wollinger">
+          <div>
+            <img class="cover" src="covers/now-thats-what-i-call-what.jpg" alt="Now That’s What I Call What album cover" onerror="this.style.display='none'" />
+            <span class="tag">Bill Wollinger • 03/05/14</span>
+            <h3>Now That’s What I Call What</h3>
+            <p>Add a short description of this release.</p>
+          </div>
+          <a href="https://willbollinger.bandcamp.com/" target="_blank" rel="noopener">Listen on Bandcamp →</a>
+        </article>
+
+        <article class="card" data-project="Bill Wollinger">
+          <div>
+            <img class="cover" src="covers/rural-worlds.jpg" alt="Rural Worlds album cover" onerror="this.style.display='none'" />
+            <span class="tag">Bill Wollinger • 07/22/13</span>
+            <h3>Rural Worlds</h3>
+            <p>Add a short description of this release.</p>
+          </div>
+          <a href="https://willbollinger.bandcamp.com/" target="_blank" rel="noopener">Listen on Bandcamp →</a>
+        </article>
+
+        <article class="card" data-project="Bill Wollinger">
+          <div>
+            <img class="cover" src="covers/l.jpg" alt="L album cover" onerror="this.style.display='none'" />
+            <span class="tag">Bill Wollinger • 05/04/13</span>
+            <h3>L</h3>
+            <p>Add a short description of this release.</p>
+          </div>
+          <a href="https://willbollinger.bandcamp.com/" target="_blank" rel="noopener">Listen on Bandcamp →</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="video" class="tab-panel" role="tabpanel">
+      <h2>Video</h2>
+      <div class="panel">
+        <ul>
+          <li>
+            <span><strong>Video Series (Dec 2026 – May 2027)</strong> — 8-part instrumental &amp; visual series</span>
+            <a href="https://www.youtube.com/@willbollinger" target="_blank" rel="noopener" style="text-decoration: none; font-weight: 600;">Watch on YouTube →</a>
+          </li>
+          <li>
+            <span><strong>Live at Haven Cycles (Brooklyn)</strong> — Full solo set &amp; "Frog (Pt. 2)"</span>
+            <a href="https://www.youtube.com/@willbollinger" target="_blank" rel="noopener" style="text-decoration: none; font-weight: 600;">Watch Set →</a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="performances" class="tab-panel" role="tabpanel">
+      <h2>Performances</h2>
+
+      <div class="perf-block">
+        <h3 class="subhead">Upcoming</h3>
+        <div class="panel">
+          <p class="muted-note">No upcoming shows announced right now — check back or <a href="mailto:willbollinger@gmail.com" style="text-decoration: none; font-weight: 600;">email for booking</a>.</p>
+        </div>
+      </div>
+
+      <div class="perf-block">
+        <h3 class="subhead">Past</h3>
+        <div class="panel">
+          <ul>
+            <li>
+              <span><strong>May 2026</strong> — New England Tour (Stella Blues in New Haven, Boston area, Providence)</span>
+            </li>
+            <li>
+              <span><strong>Brooklyn, NY</strong> — Live Set at Haven Cycles</span>
+            </li>
+            <li>
+              <span><strong>Sep 16, 2025</strong> — Okay Bar, New Orleans, LA</span>
+            </li>
+            <li>
+              <span><strong>Mar 2025</strong> — California Tour (San Francisco &amp; Los Angeles)</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const sectionTabs = document.querySelectorAll('.section-tab');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+    const filterPills = document.querySelectorAll('.filter-pill');
+    const releaseCards = document.querySelectorAll('#discography .card');
+
+    sectionTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        const targetId = tab.dataset.section;
+
+        sectionTabs.forEach(t => {
+          const isSelected = t === tab;
+          t.classList.toggle('active', isSelected);
+          t.setAttribute('aria-selected', String(isSelected));
+        });
+
+        tabPanels.forEach(panel => {
+          panel.classList.toggle('active', panel.id === targetId);
+        });
+      });
+    });
+
+    filterPills.forEach(pill => {
+      pill.addEventListener('click', () => {
+        const selectedProject = pill.dataset.project;
+
+        filterPills.forEach(p => p.classList.toggle('active', p === pill));
+
+        releaseCards.forEach(card => {
+          const matches = selectedProject === 'all' || card.dataset.project === selectedProject;
+          card.classList.toggle('hidden', !matches);
+        });
+      });
+    });
+  </script>
+</body>
+</html>
