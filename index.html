@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Will Bollinger</title>
+  <title>Will Bollinger — Music, Projects &amp; Archive</title>
   <style>
     :root {
       --bg: #080908;
@@ -32,9 +32,16 @@
       padding: 2rem 1.25rem 5rem;
     }
 
-    a, a:link, a:visited { color: var(--accent); }
+    a,
+    a:link,
+    a:visited {
+      color: var(--accent);
+    }
 
-    .container { max-width: 900px; margin: 0 auto; }
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
 
     header {
       border-bottom: 1px solid var(--border);
@@ -53,61 +60,174 @@
     .subtitle {
       color: var(--muted);
       font-size: 1.05rem;
-      margin-bottom: 1.1rem;
+      margin-bottom: 1rem;
       text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
     }
 
-    nav.links-row {
+    nav.social-links {
       display: flex;
       flex-wrap: wrap;
       gap: 1.25rem;
       font-size: 0.98rem;
     }
 
-    nav.links-row a {
+    nav.social-links a {
       text-decoration: none;
       border-bottom: 1px solid transparent;
       font-weight: 600;
       text-shadow: 0 1px 8px rgba(0, 0, 0, 0.9);
     }
 
-    nav.links-row a:hover { border-bottom-color: var(--accent); }
+    nav.social-links a:hover {
+      border-bottom-color: var(--accent);
+    }
 
-    .section-cards {
+    section {
+      margin-bottom: 3.25rem;
+    }
+
+    h2 {
+      font-size: 1.25rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 1.25rem;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
+    }
+
+    h3.subhead {
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #ffffff;
+      margin-bottom: 0.65rem;
+    }
+
+    .perf-block + .perf-block {
+      margin-top: 1.5rem;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .filter-btn {
+      background: var(--surface);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: #ffffff;
+      border: 1px solid var(--border);
+      padding: 0.45rem 0.95rem;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: all 0.15s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .filter-btn.active {
+      background: var(--accent);
+      color: #080908;
+      border-color: var(--accent);
+      font-weight: 700;
+    }
+
+    .grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
       gap: 1.25rem;
     }
 
-    @media (max-width: 680px) {
-      .section-cards { grid-template-columns: 1fr; }
-    }
-
-    .nav-card {
+    .card {
       background: var(--surface);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 1.35rem;
-      text-decoration: none;
-      display: block;
-      transition: border-color 0.15s ease;
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
 
-    .nav-card:hover { border-color: var(--accent); }
+    .card:hover {
+      border-color: var(--accent);
+    }
 
-    .nav-card h2 {
-      font-size: 1.15rem;
+    .card.hidden {
+      display: none;
+    }
+
+    .tag {
+      font-size: 0.78rem;
       text-transform: uppercase;
       letter-spacing: 0.06em;
       color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+      display: block;
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      color: #ffffff;
       margin-bottom: 0.35rem;
     }
 
-    .nav-card p {
+    .card p {
       color: var(--muted);
       font-size: 0.92rem;
+      margin-bottom: 1rem;
+    }
+
+    .card a {
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .card a:hover {
+      text-decoration: underline;
+    }
+
+    .panel {
+      background: var(--surface);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.25rem 1.5rem;
+    }
+
+    .panel ul {
+      list-style: none;
+    }
+
+    .panel li {
+      padding: 0.65rem 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      color: #ffffff;
+    }
+
+    .panel li:last-child {
+      border-bottom: none;
+    }
+
+    .muted-note {
+      color: var(--muted);
+      font-size: 0.95rem;
     }
   </style>
 </head>
@@ -116,7 +236,7 @@
     <header>
       <h1>Will Bollinger</h1>
       <p class="subtitle">Instrumental banjo player, composer, and electronic musician from Virginia based in NYC. Solo and band archives.</p>
-      <nav class="links-row">
+      <nav class="social-links">
         <a href="https://willbollinger.bandcamp.com/" target="_blank" rel="noopener">Bandcamp</a>
         <a href="https://soundcloud.com/willbollinger" target="_blank" rel="noopener">SoundCloud</a>
         <a href="https://www.youtube.com/@willbollinger" target="_blank" rel="noopener">YouTube</a>
@@ -125,22 +245,141 @@
       </nav>
     </header>
 
-    <section class="section-cards" aria-label="Site sections">
-      <a class="nav-card" href="discography.html">
-        <h2>Discography</h2>
-        <p>Solo releases, ensembles, and project archives.</p>
-      </a>
+    <section id="discography">
+      <h2>Discography</h2>
+      <div class="filters" role="group" aria-label="Filter releases by project">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="will-bollinger">Will Bollinger</button>
+        <button class="filter-btn" data-filter="beak-trio">The Beak Trio</button>
+        <button class="filter-btn" data-filter="gouox">Gouox</button>
+        <button class="filter-btn" data-filter="decomposer">Decomposer</button>
+        <button class="filter-btn" data-filter="groam">Groam &amp; Joan son of Groam</button>
+      </div>
 
-      <a class="nav-card" href="video.html">
-        <h2>Video</h2>
-        <p>Video series and live recordings.</p>
-      </a>
+      <div class="grid">
+        <article class="card" data-project="will-bollinger">
+          <div>
+            <span class="tag">Will Bollinger • 2026</span>
+            <h3>Shiny Eye Gun Gummy</h3>
+            <p>70-minute solo instrumental banjo work.</p>
+          </div>
+          <a href="https://willbollinger.bandcamp.com/" target="_blank" rel="noopener">Listen on Bandcamp →</a>
+        </article>
 
-      <a class="nav-card" href="performances.html">
-        <h2>Performances</h2>
-        <p>Upcoming dates and past shows.</p>
-      </a>
+        <article class="card" data-project="will-bollinger">
+          <div>
+            <span class="tag">Will Bollinger • 2026</span>
+            <h3>Tuning Music</h3>
+            <p>Solo five-string banjo compositions in alternate tunings.</p>
+          </div>
+          <a href="https://willbollinger.bandcamp.com/" target="_blank" rel="noopener">Listen on Bandcamp →</a>
+        </article>
+
+        <article class="card" data-project="beak-trio">
+          <div>
+            <span class="tag">The Beak Trio</span>
+            <h3>The Beak Trio</h3>
+            <p>Instrumental ensemble: banjo, upright bass, and drums.</p>
+          </div>
+          <a href="https://willbollinger.bandcamp.com/" target="_blank" rel="noopener">Explore Releases →</a>
+        </article>
+
+        <article class="card" data-project="gouox">
+          <div>
+            <span class="tag">Gouox</span>
+            <h3>Gouox Archive</h3>
+            <p>Electronic and experimental archive releases.</p>
+          </div>
+          <a href="https://willbollinger.bandcamp.com/" target="_blank" rel="noopener">Explore Archive →</a>
+        </article>
+
+        <article class="card" data-project="decomposer">
+          <div>
+            <span class="tag">Decomposer</span>
+            <h3>Decomposer Catalog</h3>
+            <p>Early electronic and instrumental works.</p>
+          </div>
+          <a href="https://willbollinger.bandcamp.com/" target="_blank" rel="noopener">Explore Catalog →</a>
+        </article>
+
+        <article class="card" data-project="groam">
+          <div>
+            <span class="tag">Groam &amp; Joan son of Groam</span>
+            <h3>Groam &amp; Joan son of Groam</h3>
+            <p>Collaborative recordings and performances.</p>
+          </div>
+          <a href="https://willbollinger.bandcamp.com/" target="_blank" rel="noopener">Listen →</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="video">
+      <h2>Video</h2>
+      <div class="panel">
+        <ul>
+          <li>
+            <span><strong>Video Series (Dec 2026 – May 2027)</strong> — 8-part instrumental &amp; visual series</span>
+            <a href="https://www.youtube.com/@willbollinger" target="_blank" rel="noopener" style="text-decoration: none; font-weight: 600;">Watch on YouTube →</a>
+          </li>
+          <li>
+            <span><strong>Live at Haven Cycles (Brooklyn)</strong> — Full solo set &amp; "Frog (Pt. 2)"</span>
+            <a href="https://www.youtube.com/@willbollinger" target="_blank" rel="noopener" style="text-decoration: none; font-weight: 600;">Watch Set →</a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="performances">
+      <h2>Performances</h2>
+
+      <div class="perf-block">
+        <h3 class="subhead">Upcoming</h3>
+        <div class="panel">
+          <p class="muted-note">No upcoming shows announced right now — check back or <a href="mailto:willbollinger@gmail.com" style="text-decoration: none; font-weight: 600;">email for booking</a>.</p>
+        </div>
+      </div>
+
+      <div class="perf-block">
+        <h3 class="subhead">Past</h3>
+        <div class="panel">
+          <ul>
+            <li>
+              <span><strong>May 2026</strong> — New England Tour (Stella Blues in New Haven, Boston area, Providence)</span>
+            </li>
+            <li>
+              <span><strong>Brooklyn, NY</strong> — Live Set at Haven Cycles</span>
+            </li>
+            <li>
+              <span><strong>Sep 16, 2025</strong> — Okay Bar, New Orleans, LA</span>
+            </li>
+            <li>
+              <span><strong>Mar 2025</strong> — California Tour (San Francisco &amp; Los Angeles)</span>
+            </li>
+          </ul>
+        </div>
+      </div>
     </section>
   </div>
+
+  <script>
+    const buttons = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.card');
+
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        buttons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+
+        cards.forEach(card => {
+          if (filter === 'all' || card.dataset.project === filter) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+  </script>
 </body>
 </html>
