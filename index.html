@@ -291,7 +291,7 @@
         <button class="filter-pill" type="button" data-project="Groam &amp; Joan son of Groam">Groam &amp; Joan son of Groam</button>
         <button class="filter-pill" type="button" data-project="Bill Wollinger">Bill Wollinger</button>
         <button class="filter-pill" type="button" data-project="Songwriter’s Workshop">Songwriter’s Workshop</button>
-        <button class="filter-pill" type="button" data-project="Herbal Essence">Herbal Essence</button>
+        <button class="filter-pill" type="button" data-project="Herbal Essences">Herbal Essences</button>
       </div>
 
       <div class="grid">
@@ -475,9 +475,9 @@
           <a href="https://willbollinger.bandcamp.com/" target="_blank" rel="noopener">Listen on Bandcamp →</a>
         </article>
 
-        <article class="card" data-project="Herbal Essence">
+        <article class="card" data-project="Herbal Essences">
           <div>
-            <span class="tag">Herbal Essence • 04/01/14</span>
+            <span class="tag">Herbal Essences • 04/01/14</span>
             <h3>No Dancing</h3>
             <p>Add a short description of this release.</p>
           </div>
@@ -513,88 +513,4 @@
       </div>
     </section>
 
-    <section id="video" class="tab-panel" role="tabpanel">
-      <h2>Video</h2>
-      <div class="panel">
-        <ul>
-          <li>
-            <span><strong>Video Series (Dec 2026 – May 2027)</strong> — 8-part instrumental &amp; visual series</span>
-            <a href="https://www.youtube.com/@willbollinger" target="_blank" rel="noopener" style="text-decoration: none; font-weight: 600;">Watch on YouTube →</a>
-          </li>
-          <li>
-            <span><strong>Live at Haven Cycles (Brooklyn)</strong> — Full solo set &amp; "Frog (Pt. 2)"</span>
-            <a href="https://www.youtube.com/@willbollinger" target="_blank" rel="noopener" style="text-decoration: none; font-weight: 600;">Watch Set →</a>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <section id="performances" class="tab-panel" role="tabpanel">
-      <h2>Performances</h2>
-
-      <div class="perf-block">
-        <h3 class="subhead">Upcoming</h3>
-        <div class="panel">
-          <p class="muted-note">No upcoming shows announced right now — check back or <a href="mailto:willbollinger@gmail.com" style="text-decoration: none; font-weight: 600;">email for booking</a>.</p>
-        </div>
-      </div>
-
-      <div class="perf-block">
-        <h3 class="subhead">Past</h3>
-        <div class="panel">
-          <ul>
-            <li>
-              <span><strong>May 2026</strong> — New England Tour (Stella Blues in New Haven, Boston area, Providence)</span>
-            </li>
-            <li>
-              <span><strong>Brooklyn, NY</strong> — Live Set at Haven Cycles</span>
-            </li>
-            <li>
-              <span><strong>Sep 16, 2025</strong> — Okay Bar, New Orleans, LA</span>
-            </li>
-            <li>
-              <span><strong>Mar 2025</strong> — California Tour (San Francisco &amp; Los Angeles)</span>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </section>
-  </div>
-
-  <script>
-    const sectionTabs = document.querySelectorAll('.section-tab');
-    const tabPanels = document.querySelectorAll('.tab-panel');
-    const filterPills = document.querySelectorAll('.filter-pill');
-    const releaseCards = document.querySelectorAll('#discography .card');
-
-    sectionTabs.forEach(tab => {
-      tab.addEventListener('click', () => {
-        const targetId = tab.dataset.section;
-
-        sectionTabs.forEach(t => {
-          const isSelected = t === tab;
-          t.classList.toggle('active', isSelected);
-          t.setAttribute('aria-selected', String(isSelected));
-        });
-
-        tabPanels.forEach(panel => {
-          panel.classList.toggle('active', panel.id === targetId);
-        });
-      });
-    });
-
-    filterPills.forEach(pill => {
-      pill.addEventListener('click', () => {
-        const selectedProject = pill.dataset.project;
-
-        filterPills.forEach(p => p.classList.toggle('active', p === pill));
-
-        releaseCards.forEach(card => {
-          const matches = selectedProject === 'all' || card.dataset.project === selectedProject;
-          card.classList.toggle('hidden', !matches);
-        });
-      });
-    });
-  </script>
-</body>
-</html>
+    <section id="video" class
