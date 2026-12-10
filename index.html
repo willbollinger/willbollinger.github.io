@@ -946,6 +946,38 @@ body {
     const discographyPills = document.querySelectorAll('#discography .filter-pill');
     const releaseCards = document.querySelectorAll('#discography .card');
     const videoFilterPills = document.querySelectorAll('#video .video-filter');
+    const perfFilterPills = document.querySelectorAll('#performances .filter-pill');
+    const perfRows = document.querySelectorAll('#performances .perf-list li');
+    const perfYears = document.querySelectorAll('#performances .perf-year');
+    const perfUpcoming = document.querySelector('#performances .perf-upcoming');
+
+    perfFilterPills.forEach(pill => {
+      pill.addEventListener('click', () => {
+        const selectedProject = pill.dataset.perfFilter;
+
+        perfFilterPills.forEach(p => p.classList.toggle('active', p === pill));
+
+        perfRows.forEach(row => {
+          const matches = selectedProject === 'all' || row.dataset.perfProject === selectedProject;
+          row.hidden = !matches;
+        });
+
+        if (perfUpcoming) {
+          const hasUpcoming = Array.from(perfUpcoming.querySelectorAll('.perf-list li'))
+            .some(row => !row.hidden);
+          perfUpcoming.hidden = !hasUpcoming;
+        }
+
+        perfYears.forEach(yearEl => {
+          const hasShows = Array.from(yearEl.querySelectorAll('.perf-list li'))
+            .some(row => !row.hidden);
+          yearEl.hidden = !hasShows;
+          if (selectedProject !== 'all' && hasShows) {
+            yearEl.open = true;
+          }
+        });
+      });
+    });
     const videoCards = document.querySelectorAll('#video .video-card');
 
     sectionTabs.forEach(tab => {
