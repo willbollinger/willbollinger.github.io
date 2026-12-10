@@ -4,6 +4,27 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Will Bollinger</title>
+  @keyframes upcomingBlink {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+#performances .perf-upcoming h3,
+#performances .perf-upcoming .perf-list li {
+  color: #7dffb3; /* bright mint/green—swap for any bright hex you like */
+  animation: upcomingBlink 1.4s steps(2, end) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #performances .perf-upcoming h3,
+  #performances .perf-upcoming .perf-list li {
+    animation: none;
+  }
+}
   <style>
     :root {
       --bg: #080908;
