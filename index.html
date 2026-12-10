@@ -749,7 +749,7 @@ body {
       </div>
     </section>
 
-    <style>
+<style>
   @keyframes upcomingBlink {
     0%, 100% {
       opacity: 1;
@@ -771,19 +771,20 @@ body {
       animation: none;
     }
   }
+
+  #performances .perf-artist-name {
+    margin: 0 0 12px 0 !important;
+    padding-left: 0 !important;
+    text-indent: 0 !important;
+    font-weight: 600;
+  }
+
+  #performances[data-active-filter="beak-trio"] .perf-artist-name,
+  #performances[data-active-filter="groam-joan"] .perf-artist-name {
+    display: none !important;
+  }
 </style>
 
-#performances .perf-artist-name {
-  margin: 0 0 12px 0 !important;
-  padding-left: 0 !important;
-  text-indent: 0 !important;
-  font-weight: 600;
-}
-
-#performances[data-active-filter="beak-trio"] .perf-artist-name,
-#performances[data-active-filter="groam-joan"] .perf-artist-name {
-  display: none !important;
-}
 <section id="performances" class="tab-panel" aria-labelledby="perf-heading">
   <h2 id="perf-heading" class="visually-hidden">Performances</h2>
   <p class="perf-artist-name">Will Bollinger</p>
@@ -1028,7 +1029,7 @@ body {
     </details>
   </div>
 
-<p id="solo-archive-note" class="perf-note" data-perf-project="solo" style="margin-left:0 !important;padding-left:0 !important;text-indent:0 !important;">* Archived solo performances begin in 2024; earlier solo sets under other names were not archived.</p>
+  <p id="solo-archive-note" class="perf-note" data-perf-project="solo" style="margin-left:0 !important;padding-left:0 !important;text-indent:0 !important;">* Archived solo performances begin in 2024; earlier solo sets under other names were not archived.</p>
 </section>
 
   <script>
@@ -1055,6 +1056,9 @@ body {
     perfFilterPills.forEach(pill => {
       pill.addEventListener('click', () => {
         const selectedProject = pill.dataset.perfFilter || 'all';
+        if (perfSection) {
+          perfSection.dataset.activeFilter = selectedProject;
+        }
 
         perfFilterPills.forEach(p => p.classList.toggle('active', p === pill));
 
@@ -1086,7 +1090,11 @@ body {
     });
 
     const initialPerfPill = perfSection && (perfSection.querySelector('.filter-pill.active') || perfFilterPills[0]);
-    syncSoloNote(initialPerfPill ? initialPerfPill.dataset.perfFilter : 'all');
+    const initialPerfFilter = initialPerfPill ? initialPerfPill.dataset.perfFilter : 'all';
+    if (perfSection) {
+      perfSection.dataset.activeFilter = initialPerfFilter;
+    }
+    syncSoloNote(initialPerfFilter);
 
     sectionTabs.forEach(tab => {
       tab.addEventListener('click', () => {
