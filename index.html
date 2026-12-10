@@ -852,7 +852,7 @@ body {
         <li data-perf-project="beak-trio">12/20 — Roanoke, VA — Art Rat Studios</li>
         <li data-perf-project="beak-trio">12/16 — Batesville, VA — Batesville Market</li>
         <li data-perf-project="beak-trio">12/15 — Richmond, VA — O.S.B.</li>
-        <li data-perf-project="beak-trio">10/25 — Queens, NY — Trans-Pecos</li>
+        <li data-perf-project="beak-trio">10/25 — Queens, NY — Trans Pecos</li>
         <li data-perf-project="beak-trio">08/04 — New York, NY — 526 W 114th St</li>
         <li data-perf-project="beak-trio">06/24 — Downsville, NY — JetLAG Festival</li>
         <li data-perf-project="beak-trio">06/22 — Brooklyn, NY — Chaos Computer</li>
@@ -982,9 +982,68 @@ body {
   <p class="perf-note" data-perf-project="solo">
     * Archived solo performances begin in 2024; earlier solo sets under other names were not archived.
   </p>
+  <p class="perf-note" data-perf-project="solo">
+    * Archived solo performances begin in 2024; earlier solo sets under other names were not archived.
+  </p>
 </section>
   </div>
 
+  (() => {
+  const perfSection = document.getElementById('performances');
+  if (!perfSection) return;
+
+  const pills = perfSection.querySelectorAll('.filter-pill');
+  const rows = perfSection.querySelectorAll('.perf-list li[data-perf-project]');
+  const years = perfSection.querySelectorAll('.perf-year');
+  const upcoming = perfSection.querySelector('.perf-upcoming');
+  const note = perfSection.querySelector('.perf-note');
+
+  function applyPerfFilter(selectedProject) {
+    pills.forEach(pill => {
+      pill.classList.toggle('active', pill.dataset.perfFilter === selectedProject);
+    });
+
+    rows.forEach(row => {
+      const showRow = selectedProject === 'all' || row.dataset.perfProject === selectedProject;
+      row.hidden = !showRow;
+      row.style.display = showRow ? '' : 'none';
+    });
+
+    if (note) {
+      const hideNote = selectedProject === 'beak-trio' || selectedProject === 'groam-joan';
+      note.hidden = hideNote;
+      note.style.display = hideNote ? 'none' : '';
+    }
+
+    if (upcoming) {
+      const hasUpcoming = Array.from(upcoming.querySelectorAll('.perf-list li'))
+        .some(li => li.style.display !== 'none');
+      upcoming.hidden = !hasUpcoming;
+      upcoming.style.display = hasUpcoming ? '' : 'none';
+    }
+
+    years.forEach(yearEl => {
+      const hasShows = Array.from(yearEl.querySelectorAll('.perf-list li'))
+        .some(li => li.style.display !== 'none');
+      yearEl.hidden = !hasShows;
+      yearEl.style.display = hasShows ? '' : 'none';
+      if (selectedProject !== 'all' && hasShows) {
+        yearEl.open = true;
+      }
+    });
+  }
+
+  pills.forEach(pill => {
+    pill.addEventListener('click', () => {
+      applyPerfFilter(pill.dataset.perfFilter || 'all');
+    });
+  });
+
+  const activePill = perfSection.querySelector('.filter-pill.active') || pills[0];
+  if (activePill) {
+    applyPerfFilter(activePill.dataset.perfFilter || 'all');
+  }
+})();
   <script>
     const sectionTabs = document.querySelectorAll('.section-tab');
     const tabPanels = document.querySelectorAll('.tab-panel');
