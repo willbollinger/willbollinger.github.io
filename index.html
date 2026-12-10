@@ -750,7 +750,6 @@ body {
     </section>
 
 <section id="performances" class="tab-panel" aria-labelledby="perf-heading">
-<section id="performances" class="tab-panel" aria-labelledby="perf-heading">
   <h2 id="perf-heading" class="visually-hidden">Performances</h2>
 
   <div class="project-filters" role="group" aria-label="Filter performances">
@@ -984,15 +983,7 @@ body {
       </ul>
     </details>
 
-  <details class="perf-year">
-      <summary>2014</summary>
-      <ul class="perf-list">
-        <li data-perf-project="groam-joan">11/01 — Harrisonburg, VA — Camelot (without saxophone)</li>
-        <li data-perf-project="groam-joan">10/12 — Richmond, VA — The Gangway Garden</li>
-      </ul>
-    </details>
-  </div>
-<details class="perf-year">
+    <details class="perf-year">
       <summary>2014</summary>
       <ul class="perf-list">
         <li data-perf-project="groam-joan">11/01 — Harrisonburg, VA — Camelot (without saxophone)</li>
@@ -1036,18 +1027,21 @@ body {
         perfRows.forEach(row => {
           const matches = selectedProject === 'all' || row.dataset.perfProject === selectedProject;
           row.hidden = !matches;
+          row.style.display = matches ? '' : 'none';
         });
 
         if (perfUpcoming) {
           const hasUpcoming = Array.from(perfUpcoming.querySelectorAll('.perf-list li'))
             .some(row => !row.hidden);
           perfUpcoming.hidden = !hasUpcoming;
+          perfUpcoming.style.display = hasUpcoming ? '' : 'none';
         }
 
         perfYears.forEach(yearEl => {
           const hasShows = Array.from(yearEl.querySelectorAll('.perf-list li'))
             .some(row => !row.hidden);
           yearEl.hidden = !hasShows;
+          yearEl.style.display = hasShows ? '' : 'none';
           if (selectedProject !== 'all' && hasShows) {
             yearEl.open = true;
           }
