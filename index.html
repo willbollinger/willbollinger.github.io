@@ -1059,6 +1059,36 @@ body {
   const activePill = perfSection.querySelector('[data-perf-filter].active');
   updateSoloNote(activePill ? activePill.dataset.perfFilter : 'all');
 })();
+          (() => {
+  const perfSection = document.getElementById('performances');
+  if (!perfSection) return;
+
+  function enforceSoloNote() {
+    const note =
+      document.getElementById('solo-archive-note') ||
+      perfSection.querySelector('.perf-note');
+    if (!note) return;
+
+    const activePill = perfSection.querySelector('[data-perf-filter].active');
+    const filter = activePill ? activePill.dataset.perfFilter : 'all';
+    const shouldShow = filter === 'all' || filter === 'solo';
+
+    note.hidden = !shouldShow;
+    note.style.setProperty('display', shouldShow ? 'block' : 'none', 'important');
+    note.style.setProperty('visibility', shouldShow ? 'visible' : 'hidden', 'important');
+    note.style.setProperty('opacity', shouldShow ? '1' : '0', 'important');
+  }
+
+  perfSection.addEventListener('click', (e) => {
+    if (!e.target.closest('[data-perf-filter]')) return;
+    requestAnimationFrame(() => {
+      enforceSoloNote();
+      setTimeout(enforceSoloNote, 10);
+    });
+  }, true);
+
+  enforceSoloNote();
+})();
   <script>
     const sectionTabs = document.querySelectorAll('.section-tab');
     const tabPanels = document.querySelectorAll('.tab-panel');
