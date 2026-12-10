@@ -736,36 +736,208 @@ body {
       </div>
     </section>
 
-    <section id="performances" class="tab-panel" role="tabpanel">
-      <h2>Performances</h2>
+<section id="performances" class="tab-panel" aria-labelledby="perf-heading">
+  <h2 id="perf-heading" class="visually-hidden">Performances</h2>
 
-      <div class="perf-block">
-        <h3 class="subhead">Upcoming</h3>
-        <div class="panel">
-          <p class="muted-note">No upcoming shows announced right now — check back or <a href="mailto:willbollinger@gmail.com" style="text-decoration: none; font-weight: 600;">email for booking</a>.</p>
-        </div>
-      </div>
+  <div class="perf-filters" role="group" aria-label="Filter performances">
+    <button type="button" class="filter-btn active" data-perf-filter="all">All</button>
+    <button type="button" class="filter-btn" data-perf-filter="solo">Solo</button>
+    <button type="button" class="filter-btn" data-perf-filter="beak-trio">The Beak Trio</button>
+    <button type="button" class="filter-btn" data-perf-filter="groam-joan">Groam &amp; Joan son of Groam</button>
+  </div>
 
-      <div class="perf-block">
-        <h3 class="subhead">Past</h3>
-        <div class="panel">
-          <ul>
-            <li>
-              <span><strong>May 2026</strong> — New England Tour (Stella Blues in New Haven, Boston area, Providence)</span>
-            </li>
-            <li>
-              <span><strong>Brooklyn, NY</strong> — Live Set at Haven Cycles</span>
-            </li>
-            <li>
-              <span><strong>Sep 16, 2025</strong> — Okay Bar, New Orleans, LA</span>
-            </li>
-            <li>
-              <span><strong>Mar 2025</strong> — California Tour (San Francisco &amp; Los Angeles)</span>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </section>
+  <!-- Upcoming (chronological: next show first) -->
+  <div class="perf-upcoming">
+    <h3>Upcoming</h3>
+    <ul class="perf-list">
+      <li data-perf-project="beak-trio">ErF Studios — Brooklyn, NY • The Beak Trio</li>
+      <li data-perf-project="solo">Material Room — Richmond, VA • Solo</li>
+    </ul>
+  </div>
+
+  <!-- Past Shows (reverse-chronological by year) -->
+  <div class="perf-archive">
+    <details class="perf-year" open>
+      <summary>2026</summary>
+      <ul class="perf-list">
+        <!-- Insert 2026 Solo shows here in reverse-chronological order -->
+        <li data-perf-project="beak-trio">Jalopy Theatre — Brooklyn, NY • The Beak Trio</li>
+        <li data-perf-project="beak-trio">Hart Bar — Brooklyn, NY • The Beak Trio</li>
+        <li data-perf-project="beak-trio">Le Comptoir du Vin — Baltimore, MD • The Beak Trio</li>
+        <li data-perf-project="beak-trio">Dumpster Out Back — Philadelphia, PA • The Beak Trio</li>
+        <li data-perf-project="beak-trio">Future Space — Queens, NY • The Beak Trio</li>
+        <li data-perf-project="beak-trio">Hart Bar — Brooklyn, NY • The Beak Trio</li>
+        <li data-perf-project="beak-trio">Bridge and Tunnel Brewery — Queens, NY • The Beak Trio</li>
+      </ul>
+    </details>
+
+    <details class="perf-year">
+      <summary>2025</summary>
+      <ul class="perf-list">
+        <!-- Insert 2025 Solo shows here in reverse-chronological order -->
+        <li data-perf-project="beak-trio">Test Run — Richmond, VA • The Beak Trio</li>
+        <li data-perf-project="beak-trio">The Record Shop — Brooklyn, NY • The Beak Trio</li>
+        <li data-perf-project="beak-trio">Kaleidoscope — Brooklyn, NY • The Beak Trio</li>
+        <li data-perf-project="beak-trio">[Samantha’s backyard] — Brooklyn, NY • The Beak Trio</li>
+        <li data-perf-project="beak-trio">Bellcave — Queens, NY • The Beak Trio</li>
+        <li data-perf-project="beak-trio">Non Plus Ultra — Los Angeles, CA • The Beak Trio</li>
+        <li data-perf-project="beak-trio">Hotel Utah — San Francisco, CA • The Beak Trio</li>
+        <li data-perf-project="beak-trio">1017 V St — Sacramento, CA • The Beak Trio</li>
+      </ul>
+    </details>
+
+    <details class="perf-year">
+      <summary>2024</summary>
+      <ul class="perf-list">
+        <!-- Insert 2024 Solo shows here in reverse-chronological order -->
+        <li data-perf-project="beak-trio">Eulogy — Asheville, NC • The Beak Trio</li>
+        <li data-perf-project="beak-trio">Cat’s Cradle — Carrboro, NC • The Beak Trio</li>
+        <li data-perf-project="beak-trio">The Southern — Charlottesville, VA • The Beak Trio</li>
+        <li data-perf-project="beak-trio">Black Cat — Washington, DC • The Beak Trio</li>
+        <li data-perf-project="beak-trio">Ukie Club — Philadelphia, PA • The Beak Trio</li>
+        <li data-perf-project="beak-trio">Music Hall of Williamsburg — Brooklyn, NY • The Beak Trio</li>
+        <li data-perf-project="beak-trio">Kaleidoscope — Brooklyn, NY • The Beak Trio</li>
+      </ul>
+    </details>
+
+    <details class="perf-year">
+      <summary>2023</summary>
+      <ul class="perf-list">
+        <li data-perf-project="beak-trio">Neptunes Parlour — Raleigh, NC • The Beak Trio</li>
+        <li data-perf-project="beak-trio">Awesome Space Basement — Boone, NC • The Beak Trio</li>
+        <li data-perf-project="beak-trio">Art Rat Studios — Roanoke, VA • The Beak Trio</li>
+        <li data-perf-project="beak-trio">Batesville Market — Batesville, VA • The Beak Trio</li>
+        <li data-perf-project="beak-trio">O.S.B. — Richmond, VA • The Beak Trio</li>
+        <li data-perf-project="beak-trio">Trans Pecos — Queens, NY • The Beak Trio</li>
+        <li data-perf-project="beak-trio">526 W 114th St — New York, NY • The Beak Trio</li>
+        <li data-perf-project="beak-trio">JetLAG Festival — Downsville, NY • The Beak Trio</li>
+        <li data-perf-project="beak-trio">Chaos Computer — Brooklyn, NY • The Beak Trio</li>
+        <li data-perf-project="beak-trio">Brothers Wash &amp; Dry — Queens, NY • The Beak Trio</li>
+      </ul>
+    </details>
+
+    <details class="perf-year">
+      <summary>2022</summary>
+      <ul class="perf-list">
+        <li data-perf-project="beak-trio">Tradesman — Brooklyn, NY • The Beak Trio</li>
+        <li data-perf-project="beak-trio">Gallery 5 — Richmond, VA • The Beak Trio</li>
+        <li data-perf-project="beak-trio">Hidden — Providence, RI • The Beak Trio</li>
+        <li data-perf-project="beak-trio">Gordita Beach — Medford, MA • The Beak Trio</li>
+        <li data-perf-project="beak-trio">Trans-Pecos — Queens, NY • The Beak Trio</li>
+        <li data-perf-project="beak-trio">Gold Sounds — Brooklyn, NY • The Beak Trio</li>
+        <li data-perf-project="beak-trio">Satellite Art Club — Brooklyn, NY • The Beak Trio</li>
+        <li data-perf-project="beak-trio">The Terrarium — Brooklyn, NY • The Beak Trio</li>
+      </ul>
+    </details>
+
+    <details class="perf-year">
+      <summary>2021</summary>
+      <ul class="perf-list">
+        <li data-perf-project="beak-trio">Hart Bar — Brooklyn, NY • The Beak Trio</li>
+        <li data-perf-project="beak-trio">IRL — Brooklyn, NY • The Beak Trio</li>
+        <li data-perf-project="beak-trio">Rag and Bones (Burning Van) — Richmond, VA • The Beak Trio</li>
+        <li data-perf-project="beak-trio">The Palm — Brooklyn, NY • The Beak Trio</li>
+        <li data-perf-project="beak-trio">[rooftop show] — Brooklyn, NY • The Beak Trio</li>
+        <li data-perf-project="beak-trio">The Pharmacy — Philadelphia, PA • The Beak Trio</li>
+        <li data-perf-project="beak-trio">Satellite Art Club — Brooklyn, NY • The Beak Trio</li>
+        <li data-perf-project="beak-trio">[Dan’s birthday party] — Brooklyn, NY • The Beak Trio</li>
+      </ul>
+    </details>
+
+    <details class="perf-year">
+      <summary>2020</summary>
+      <ul class="perf-list">
+        <li data-perf-project="beak-trio">Crayola — Harrisonburg, VA • The Beak Trio</li>
+        <li data-perf-project="beak-trio">[generator show] — New Orleans, LA • The Beak Trio</li>
+        <li data-perf-project="beak-trio">Open Books — Pensacola, FL • The Beak Trio</li>
+        <li data-perf-project="beak-trio">The Bark — Tallahassee, FL • The Beak Trio</li>
+        <li data-perf-project="beak-trio">Bombs Away! — Athens, GA • The Beak Trio</li>
+        <li data-perf-project="beak-trio">Slim's — Raleigh, NC • The Beak Trio</li>
+        <li data-perf-project="beak-trio">The Tomb — Richmond, VA • The Beak Trio</li>
+        <li data-perf-project="beak-trio">Twisted Branch Tea Bazaar — Charlottesville, VA • The Beak Trio</li>
+        <li data-perf-project="beak-trio">The Undercroft — Baltimore, MD • The Beak Trio</li>
+        <li data-perf-project="beak-trio">Haus of Yarga — Philadelphia, PA • The Beak Trio</li>
+        <li data-perf-project="beak-trio">Hart Bar — Brooklyn, NY • The Beak Trio</li>
+        <li data-perf-project="beak-trio">Bushwick Public House — Brooklyn, NY • The Beak Trio</li>
+      </ul>
+    </details>
+
+    <details class="perf-year">
+      <summary>2019</summary>
+      <ul class="perf-list">
+        <li data-perf-project="beak-trio">The Southern — Charlottesville, VA • The Beak Trio</li>
+        <li data-perf-project="beak-trio">The Broadway — Brooklyn, NY • The Beak Trio</li>
+        <li data-perf-project="beak-trio">Magnolia — Charlottesville, VA • The Beak Trio</li>
+        <li data-perf-project="beak-trio">Rhizome — Washington, DC • The Beak Trio</li>
+        <li data-perf-project="beak-trio">Rose Gold — Brooklyn, NY • The Beak Trio</li>
+        <li data-perf-project="beak-trio">Multimedia Dome — Philadelphia, PA • The Beak Trio</li>
+        <li data-perf-project="beak-trio">C'mon Everybody — Brooklyn, NY • The Beak Trio</li>
+        <li data-perf-project="beak-trio">Nublu — New York, NY • The Beak Trio</li>
+      </ul>
+    </details>
+
+    <details class="perf-year">
+      <summary>2018</summary>
+      <ul class="perf-list">
+        <li data-perf-project="beak-trio">Love Jail — Richmond, VA • The Beak Trio</li>
+        <li data-perf-project="beak-trio">Crystal Palace — Richmond, VA • The Beak Trio</li>
+        <li data-perf-project="beak-trio">Crystal Palace — Richmond, VA • The Beak Trio</li>
+        <li data-perf-project="beak-trio">Trash House — Charlottesville, VA • The Beak Trio</li>
+        <li data-perf-project="beak-trio">Easy Greasy — Harrisonburg, VA • The Beak Trio</li>
+        <li data-perf-project="beak-trio">Magnolia — Charlottesville, VA • The Beak Trio</li>
+        <li data-perf-project="beak-trio">The Pharmacy — Philadelphia, PA • The Beak Trio</li>
+        <li data-perf-project="beak-trio">Black Iris — Richmond, VA • The Beak Trio</li>
+      </ul>
+    </details>
+
+    <details class="perf-year">
+      <summary>2015</summary>
+      <ul class="perf-list">
+        <li data-perf-project="groam-joan">Circle Thrift — Richmond, VA • Groam</li>
+        <li data-perf-project="groam-joan">The Traphouse — Richmond, VA • Groam</li>
+        <li data-perf-project="groam-joan">Twisted Branch Tea Bazaar — Charlottesville, VA • Groam</li>
+        <li data-perf-project="groam-joan">The Hippo Hut — Baltimore, MD • Groam</li>
+        <li data-perf-project="groam-joan">Paduda Fest — Madison, VA • Groam</li>
+        <li data-perf-project="groam-joan">Gallery 5 — Richmond, VA • Groam</li>
+        <li data-perf-project="groam-joan">Haunted Mansion — Richmond, VA • Groam</li>
+        <li data-perf-project="groam-joan">10,000 Snakes House — Richmond, VA • Groam</li>
+        <li data-perf-project="groam-joan">Strange Matter — Richmond, VA • Groam</li>
+        <li data-perf-project="groam-joan">Go Bar — Athens, GA • Groam</li>
+        <li data-perf-project="groam-joan">WonderRoot — Atlanta, GA • Groam</li>
+        <li data-perf-project="groam-joan">Crooked Wood — Asheville, NC • Groam</li>
+        <li data-perf-project="groam-joan">King's Landing — Alexandria, VA • Groam</li>
+        <li data-perf-project="groam-joan">Bowery Electric — New York, NY • Groam</li>
+        <li data-perf-project="groam-joan">Palisades — Brooklyn, NY • Groam</li>
+        <li data-perf-project="groam-joan">The Pharmacy — Philadelphia, PA • Groam</li>
+        <li data-perf-project="groam-joan">Zissimos — Baltimore, MD • Groam</li>
+        <li data-perf-project="groam-joan">The Pinch — Washington, DC • Groam</li>
+        <li data-perf-project="groam-joan">Twisted Branch Tea Bazaar — Charlottesville, VA • Groam</li>
+        <li data-perf-project="groam-joan">Strange Matter — Richmond, VA • Groam</li>
+        <li data-perf-project="groam-joan">Gallery 5 — Richmond, VA • Groam</li>
+        <li data-perf-project="groam-joan">Seminary House — Richmond, VA • Groam</li>
+        <li data-perf-project="groam-joan">Marlboro Mansion — Richmond, VA • Groam</li>
+        <li data-perf-project="groam-joan">Court Square Theater (MACRoCk) — Harrisonburg, VA • Groam</li>
+        <li data-perf-project="groam-joan">Camelot — Harrisonburg, VA • Groam</li>
+        <li data-perf-project="groam-joan">Happy Family House — Richmond, VA • Groam</li>
+        <li data-perf-project="groam-joan">Magnolia House — Charlottesville, VA • Groam</li>
+        <li data-perf-project="groam-joan">The Inferno — Richmond, VA • Groam</li>
+        <li data-perf-project="groam-joan">Seminary House — Richmond, VA • Groam</li>
+      </ul>
+    </details>
+
+    <details class="perf-year">
+      <summary>2014</summary>
+      <ul class="perf-list">
+        <li data-perf-project="groam-joan">Camelot (without saxophone) — Harrisonburg, VA • Groam</li>
+        <li data-perf-project="groam-joan">The Gangway Garden — Richmond, VA • Groam</li>
+      </ul>
+    </details>
+  </div>
+
+  <p class="perf-note">
+    Archived solo performances begin in 2024; earlier solo sets under other names were not archived.
+  </p>
+</section>
   </div>
 
   <script>
