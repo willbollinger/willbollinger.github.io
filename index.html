@@ -7,50 +7,50 @@
   <link rel="icon" href="/covers/shiny-eye-gun-gummy.jpg?v=1" />
   <style>
     :root {
-      #pics .pics-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.5rem;
-  max-width: 680px;
-}
-
-#pics .pic-item {
-  margin: 0;
-}
-
-#pics .pic-item img {
-  display: block;
-  max-width: 100%;
-  max-height: 75vh;
-  width: auto;
-  height: auto;
-  border-radius: 4px;
-  border: 1px solid var(--border);
-}
-
-#pics .pic-caption {
-  margin-top: 0.45rem;
-  font-size: 0.9rem;
-  color: var(--muted);
-}
-      #pics .pics-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 1rem;
-}
-
-#pics .pic-item {
-  margin: 0;
-}
-
-#pics .pic-item img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: 4px;
-  border: 1px solid var(--border);
-}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Will Bollinger</title>
+  <link rel="icon" href="/covers/shiny-eye-gun-gummy.jpg?v=1" />
+  <style>
+    :root {
       --bg: #080908;
+      --surface: rgba(12, 16, 12, 0.78);
+      --border: rgba(163, 255, 18, 0.28);
+      --text: #ffffff;
+      --muted: #e2e8e0;
+      --accent: #a3ff12;
+    }
+
+    #pics .pics-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      max-width: 680px;
+    }
+
+    #pics .pic-item {
+      margin: 0;
+    }
+
+    #pics .pic-item img {
+      display: block;
+      width: 100%;
+      max-height: 75vh;
+      object-fit: contain;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+    }
+
+    #pics .pic-caption {
+      margin-top: 0.45rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
       --surface: rgba(12, 16, 12, 0.78);
       --border: rgba(163, 255, 18, 0.28);
       --text: #ffffff;
