@@ -783,56 +783,68 @@ body {
     }
   }
 
-  #pics .pic-item {
+<style>
+  #pics {
+    max-width: 1120px;
+    margin: 4rem auto;
+    padding: 0 1.25rem;
+  }
+
+  #pics .pics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1rem;
+  }
+
+  #pics .pics-item {
     margin: 0;
     background: #080908;
     overflow: hidden;
   }
 
-  #pics .pic-item img {
+  #pics .pics-item img {
     display: block;
     width: 100%;
-    height: 100%;
-    aspect-ratio: 4 / 3;
-    object-fit: cover;
+    height: auto;
   }
 </style>
 
-<section id="pics" class="tab-panel" aria-labelledby="pics-heading">
-  <h2 id="pics-heading" class="visually-hidden">Photos</h2>
-
+<section id="pics" aria-label="Photos">
   <div class="pics-grid">
-    <figure class="pic-item"><img src="pics/IMG_4239_3.jpg" alt="Will Bollinger playing banjo outdoors along a wrought-iron fence in black and white" loading="lazy"></figure>
-    <figure class="pic-item"><img src="pics/IMG_4241_3.jpg" alt="Will Bollinger playing banjo outdoors by a wrought-iron fence in black and white" loading="lazy"></figure>
-    <figure class="pic-item"><img src="pics/IMG_4243_3.jpg" alt="Will Bollinger looking down at the banjo fretboard by a wrought-iron fence in black and white" loading="lazy"></figure>
-    <figure class="pic-item"><img src="pics/IMG_4245_3.jpg" alt="Will Bollinger fretting higher up the banjo neck by a wrought-iron fence in black and white" loading="lazy"></figure>
-    <figure class="pic-item"><img src="pics/IMG_4246_3.jpg" alt="Will Bollinger playing banjo in black and white along a wrought-iron fence" loading="lazy"></figure>
-    <figure class="pic-item"><img src="pics/IMG_4247_3.jpg" alt="Will Bollinger playing banjo outdoors in black and white by a wrought-iron fence" loading="lazy"></figure>
-    <figure class="pic-item"><img src="pics/IMG_4266_3.jpg" alt="Black-and-white portrait of Will Bollinger holding a banjo beside a wrought-iron fence" loading="lazy"></figure>
-    <figure class="pic-item"><img src="pics/105078_AKA_001_14_2.jpg" alt="Black-and-white live banjo performance in an intimate room" loading="lazy"></figure>
-    <figure class="pic-item"><img src="pics/105078_AKA_001_20_2.jpg" alt="Black-and-white live banjo performance on stage" loading="lazy"></figure>
-    <figure class="pic-item"><img src="pics/0038008669_20_4.jpg" alt="Playing banjo indoors with an electric bass leaning against the wall" loading="lazy"></figure>
-    <figure class="pic-item"><img src="pics/IMG_1059_3.jpg" alt="Live banjo performance in front of a brick wall and PA speakers" loading="lazy"></figure>
-    <figure class="pic-item"><img src="pics/IMG_3269_2.JPEG" alt="The Beak Trio performing live under colorful lights" loading="lazy"></figure>
-    <figure class="pic-item"><img src="pics/IMG_1454_2.jpg" alt="Band performance against a brick wall in grainy film" loading="lazy"></figure>
-    <figure class="pic-item"><img src="pics/IMG_1495_2.jpg" alt="Banjo resting on a wooden floor" loading="lazy"></figure>
-    <figure class="pic-item"><img src="pics/IMG_1625_2.jpg" alt="Three-pedal setup with tuner, compressor, and overdrive on a wood floor" loading="lazy"></figure>
-    <figure class="pic-item"><img src="pics/IMG_0218_3.jpg" alt="Wrapped banjo case with high-visibility vest strap against a stone wall" loading="lazy"></figure>
-    <figure class="pic-item"><img src="pics/IMG_1148_3.jpg" alt="Wrapped banjo case with high-visibility vest strap against a brick wall" loading="lazy"></figure>
-    <figure class="pic-item"><img src="pics/IMG_0778_3.jpg" alt="Banjo case with high-visibility vest strap leaning against a log in the woods" loading="lazy"></figure>
-    <figure class="pic-item"><img src="pics/IMG_0204_2.jpg" alt="Loaded touring bicycle with panniers, front crate, and wrapped banjo case" loading="lazy"></figure>
-    <figure class="pic-item"><img src="pics/IMG_0220_2.jpg" alt="Touring bicycle and wrapped banjo case on a wet blue bridge in misty hills" loading="lazy"></figure>
-    <figure class="pic-item"><img src="pics/IMG_0436_2.jpg" alt="Touring bicycle and banjo case along a bridge fence" loading="lazy"></figure>
-    <figure class="pic-item"><img src="pics/IMG_1141_3.jpg" alt="Wrapped banjo case leaning against a green bridge railing above a highway" loading="lazy"></figure>
-    <figure class="pic-item"><img src="pics/IMG_1242_3.jpg" alt="Touring bicycle with reflective wheel rims and banjo case at night" loading="lazy"></figure>
-    <figure class="pic-item"><img src="pics/IMG_1240_3.jpg" alt="Portrait holding a banjo by a chain-link fence in a hoodie and cap" loading="lazy"></figure>
-    <figure class="pic-item"><img src="pics/IMG_0058_2.jpg" alt="Handmade paper collage over a landscape" loading="lazy"></figure>
-    <figure class="pic-item"><img src="pics/IMG_0060_2.jpg" alt="Handmade paper collage with architectural cutout over monochrome texture" loading="lazy"></figure>
-    <figure class="pic-item"><img src="pics/IMG_0061_2.jpg" alt="Handmade paper collage over a dense crowd texture" loading="lazy"></figure>
-    <figure class="pic-item"><img src="pics/IMG_0063_2.jpg" alt="Handmade paper collage over a mountain valley landscape" loading="lazy"></figure>
-    <figure class="pic-item"><img src="pics/IMG_0064_2.jpg" alt="Handmade paper collage over a dark rocky gorge image" loading="lazy"></figure>
-    <figure class="pic-item"><img src="pics/IMG_2084_2.jpg" alt="Handmade paper collage over billowing clouds" loading="lazy"></figure>
-    <figure class="pic-item"><img src="pics/IMG_2349_2.jpg" alt="Stack of handmade collage sleeves on a wood floor" loading="lazy"></figure>
+    <!-- 1. Vertical fence -->
+    <figure class="pics-item"><img src="pics/IMG_4239_4.jpg" alt="Black and white film portrait playing banjo by fence" loading="lazy"></figure>
+    <!-- 2. Horizontal fence -->
+    <figure class="pics-item"><img src="pics/IMG_4266_4.jpg" alt="Black and white portrait with banjo along fence" loading="lazy"></figure>
+    <!-- 3. Vertical live gig -->
+    <figure class="pics-item"><img src="pics/105078_AKA_001_20_3.jpg" alt="Black and white live performance with banjo" loading="lazy"></figure>
+    <!-- 4. Horizontal color -->
+    <figure class="pics-item"><img src="pics/IMG_1059_3.jpg" alt="Playing banjo in warm light against brick wall" loading="lazy"></figure>
+    <!-- 5. Banjo -->
+    <figure class="pics-item"><img src="pics/IMG_1495_2.jpg" alt="Banjo on wood floor" loading="lazy"></figure>
+    <!-- 6. Pedalboard -->
+    <figure class="pics-item"><img src="pics/IMG_1625_2.jpg" alt="Effects pedals on wood floor" loading="lazy"></figure>
+    <!-- 7. Bike setup -->
+    <figure class="pics-item"><img src="pics/IMG_0204_3.jpg" alt="Loaded touring bicycle with wrapped banjo case" loading="lazy"></figure>
+    <!-- 8. Night bike -->
+    <figure class="pics-item"><img src="pics/IMG_1242_3.jpg" alt="Touring bike and banjo case at night with reflective rims" loading="lazy"></figure>
+    <!-- 9. Rainy banjo case -->
+    <figure class="pics-item"><img src="pics/IMG_1141_3.jpg" alt="Wrapped banjo case leaning against bridge railing above highway" loading="lazy"></figure>
+    <!-- 10. Brick banjo case -->
+    <figure class="pics-item"><img src="pics/IMG_1148_3.jpg" alt="Wrapped banjo case with reflective gear against brick wall" loading="lazy"></figure>
+    <!-- 11. Unwrapped case -->
+    <figure class="pics-item"><img src="pics/IMG_0778_3.jpg" alt="Banjo case resting on log in the woods" loading="lazy"></figure>
+    <!-- 12. Pile of CDs / collages -->
+    <figure class="pics-item"><img src="pics/IMG_2349_2.jpg" alt="Stack of sleeved handmade collages on wood floor" loading="lazy"></figure>
+    <!-- 13-18. Individual collages -->
+    <figure class="pics-item"><img src="pics/IMG_0058_2.jpg" alt="Handmade collage piece" loading="lazy"></figure>
+    <figure class="pics-item"><img src="pics/IMG_0060_2.jpg" alt="Handmade collage piece with roof and texture cutouts" loading="lazy"></figure>
+    <figure class="pics-item"><img src="pics/IMG_0061_2.jpg" alt="Handmade collage piece over dense crowd print" loading="lazy"></figure>
+    <figure class="pics-item"><img src="pics/IMG_0063_2.jpg" alt="Handmade collage piece over mountain landscape" loading="lazy"></figure>
+    <figure class="pics-item"><img src="pics/IMG_0064_2.jpg" alt="Handmade collage piece over dark terrain print" loading="lazy"></figure>
+    <figure class="pics-item"><img src="pics/IMG_2084_2.jpg" alt="Handmade collage piece over cloud print" loading="lazy"></figure>
+    <!-- 19-20. Beak & Groam -->
+    <figure class="pics-item"><img src="pics/IMG_3269_2.JPEG" alt="Live band performance" loading="lazy"></figure>
+    <figure class="pics-item"><img src="pics/IMG_1454_2.jpg" alt="Live performance with bass and drums against brick" loading="lazy"></figure>
   </div>
 </section>
     
