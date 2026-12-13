@@ -7,6 +7,23 @@
   <link rel="icon" href="/covers/shiny-eye-gun-gummy.jpg?v=1" />
   <style>
     :root {
+      #pics .pics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+#pics .pic-item {
+  margin: 0;
+}
+
+#pics .pic-item img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+}
       --bg: #080908;
       --surface: rgba(12, 16, 12, 0.78);
       --border: rgba(163, 255, 18, 0.28);
@@ -373,6 +390,7 @@ body {
       <div class="section-tabs" role="tablist" aria-label="Page sections">
         <button class="section-tab active" role="tab" aria-selected="true" data-section="discography">Discography</button>
         <button class="section-tab" role="tab" aria-selected="false" data-section="video">Video</button>
+        <button type="button" class="section-tab" data-section="pics" aria-selected="false">Pics</button>
         <button class="section-tab" role="tab" aria-selected="false" data-section="performances">Performances</button>
       </div>
     </div>
