@@ -9,6 +9,32 @@
     :root {
       #pics .pics-grid {
   display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  max-width: 680px;
+}
+
+#pics .pic-item {
+  margin: 0;
+}
+
+#pics .pic-item img {
+  display: block;
+  max-width: 100%;
+  max-height: 75vh;
+  width: auto;
+  height: auto;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+}
+
+#pics .pic-caption {
+  margin-top: 0.45rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+      #pics .pics-grid {
+  display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 1rem;
 }
