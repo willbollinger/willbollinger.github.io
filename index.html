@@ -1201,6 +1201,12 @@ h3.subhead,
         syncSoloNote(selectedProject);
       });
     });
+            if (perfUpcoming) {
+      const hasUpcoming = Array.from(perfUpcoming.querySelectorAll('.perf-list li'))
+        .some(row => !row.hidden);
+      perfUpcoming.hidden = !hasUpcoming;
+      perfUpcoming.style.display = hasUpcoming ? '' : 'none';
+    }
 
     const initialPerfPill = perfSection && (perfSection.querySelector('.filter-pill.active') || perfFilterPills[0]);
     const initialPerfFilter = initialPerfPill ? initialPerfPill.dataset.perfFilter : 'all';
